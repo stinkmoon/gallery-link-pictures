@@ -1,18 +1,31 @@
 name: A new picture for each gallery link
 on:
-  schedule: [{ cron: '17 9 * * *' }]
+  # GitHub can start a scheduled job hours late, or drop it. So it tries six times a day, and stops at once when today's pictures are already up.
+  schedule: [{ cron: '23 8,9,11,13,15,18 * * *' }]
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write, actions: write }
 concurrency: { group: pages }
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs: { go: '${{ steps.day.outputs.go }}' }
+    steps:
+      - id: day
+        run: |
+          today=$(TZ=America/New_York date +%F)
+          up=$(curl -sf "https://stinkmoon.github.io/gallery-link-pictures/day.txt?$RANDOM" || true)
+          echo "today $today, pictures up from: ${up:-unknown}"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$up" = "$today" ]; then echo go=no; else echo go=yes; fi >> "$GITHUB_OUTPUT"
   pick:
+    needs: check
+    if: needs.check.outputs.go == 'yes'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.out.outputs.page_url }}' }
     env: { BASE: 'https://stinkmoon.github.io/Website-rebuild/site/' }
     steps:
       - uses: actions/checkout@v7
       - run: pip install 'pillow>=11'
-      - run: node list.mjs "$BASE" > list.json && python3 pick.py "$BASE" list.json out && cp fixed/* today.html out/ && mv out/today.html out/index.html
+      - run: node list.mjs "$BASE" > list.json && python3 pick.py "$BASE" list.json out && cp fixed/* today.html out/ && mv out/today.html out/index.html && TZ=America/New_York date +%F > out/day.txt
       - uses: actions/upload-pages-artifact@v5
         with: { path: out }
       - id: out
