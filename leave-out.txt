@@ -1,0 +1,2 @@
+# Pictures that must never come up in a link preview: series, space, id. Example:
+# still-lifes still-lifes-18.jpg

@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Today's link pictures</title>
+<style>body{margin:24px;font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#111;background:#eee}h1{font-size:22px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}figure{margin:0}img{width:100%;display:block}</style></head>
+<body><h1>Today's link pictures</h1><main></main>
+<script>
+const names = { 'ten-years': '10 Years', 'steps-of-the-post-office': 'Steps of the Post Office', 'nobody-shoots-film-this-way': 'Nobody Shoots Film This Way', 'counter-portraits': 'Counter Portraits', 'sunsets-in-venice': 'It Was What It Was: Sunsets in Venice', 'check-ins': 'Check Ins', 'still-lifes': 'Still lifes', 'for-the-eye': 'For the Eye', 'kobe': 'Kobe', 'removed-vantage-point': 'Removed Vantage Point', 'good-trees': 'Good Trees', 'front-page': 'Front page (always the same)' };
+for (const n in names) { const f = document.createElement('figure'), i = new Image(), c = document.createElement('figcaption'); i.src = n + '.jpg'; i.alt = ''; c.textContent = names[n]; f.append(i, c); document.querySelector('main').append(f); }
+</script></body></html>
